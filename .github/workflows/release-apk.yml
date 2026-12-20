@@ -38,8 +38,8 @@ jobs:
           printf '%s\n' "$GOOGLE_CONFIG" > android/app/google-services.json
           node -e "const c=require('./android/app/google-services.json'); if(c.project_info.project_id !== 'victorkimya' || !c.client.some(x=>x.client_info.android_client_info.package_name === 'com.victorkimya.app')) throw Error('Firebase ayarları hatalı')"
           : "${DEBUG_KEY:?Test imzası eksik}"
-          mkdir -p "$HOME/.android"
-          printf '%s' "$DEBUG_KEY" | base64 --decode > "$HOME/.android/debug.keystore"
+          printf '%s' "$DEBUG_KEY" | base64 --decode > "$RUNNER_TEMP/victor-debug.keystore"
+          echo "VK_DEBUG_KEYSTORE=$RUNNER_TEMP/victor-debug.keystore" >> "$GITHUB_ENV"
       - run: npm run sync
       - name: Android testleri ve debug derlemesi
         working-directory: android
@@ -48,7 +48,11 @@ jobs:
         run: |
           mkdir output
           cp android/app/build/outputs/apk/debug/app-debug.apk "output/victor-kimya-${GITHUB_SHA:0:8}-debug.apk"
-          "$ANDROID_HOME/build-tools/$(ls -v "$ANDROID_HOME/build-tools" | tail -1)/apksigner" verify --verbose output/*.apk
+          signer="$ANDROID_HOME/build-tools/$(ls -v "$ANDROID_HOME/build-tools" | tail -1)/apksigner"
+          "$signer" verify --print-certs output/*.apk > "$RUNNER_TEMP/cert.txt"
+          fingerprint=$(awk '/^Signer #1 certificate SHA-1 digest:/ {print $NF}' "$RUNNER_TEMP/cert.txt")
+          test "$fingerprint" = "922554d2f9065d618714df2eccacb2edb83e813e"
+          jq -e --arg hash "$fingerprint" 'any(.client[].oauth_client[]?; .android_info.certificate_hash == $hash)' android/app/google-services.json > /dev/null
           cd output
           sha256sum *.apk > SHA256SUMS
       - uses: actions/upload-artifact@v4
