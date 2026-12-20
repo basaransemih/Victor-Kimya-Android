@@ -13,6 +13,13 @@ Android uygulaması, web arayüzünü Capacitor ile paketler. Google ile giriş 
 | Derleme ortamı | JDK 17, Gradle Wrapper, Node.js 22 |
 | Çıktı | Test amaçlı debug APK |
 
+## 1.3 sürümünde
+
+- **Havuz → Durumu değiştir** ile öğretmen ve yönetici soruyu üstlenebilir veya yazılı çözüm yayımlayabilir. Fotoğraf ve çizim için **Üstlen ve çöz** seçeneğini kullanın.
+- Öğretmen kendi sorusunu havuza bırakabilir veya kendi tamamladığı çözümü yeniden açabilir. Yönetici diğer öğretmenlerin sorularını da havuza döndürebilir. Yeni çözüm yayımlanana kadar önceki yanıt görünür. Yeni yanıt öncekinin yerine geçer.
+- Havuzda liste ve kart görünümü, eski veya yeni soru sırası ve daha fazla kayıt yükleme seçenekleri bulunur. Arama yüklü kayıtlarda öğrenci adını, konuyu ve soru metnini tarar.
+- Sorularım ekranındaki filtreler son 30 sorunun durum sayılarını gösterir. Not okuyucudaki yazı boyutu ve havuzdaki görünüm seçimi cihazda saklanır.
+
 ## 1.2 sürümünde
 
 - Notlar bölümünde PDF ve kimya tabloları için ayrı filtreler bulunur. Çok sayfalı PDF’leri sayfa düğmeleriyle gezebilir, dokunarak büyütebilirsiniz.
@@ -25,7 +32,7 @@ Android uygulaması, web arayüzünü Capacitor ile paketler. Google ile giriş 
 
 | Not kütüphanesi | Tam ekran okuyucu |
 |---|---|
-| <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.2.0/docs/screens/sonra-liste.png" width="260" alt="Notlar"> | <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.2.0/docs/screens/sonra-not.png" width="260" alt="Okuyucu"> |
+| <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.3.0/docs/screens/sonra-liste.png" width="260" alt="Notlar"> | <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.3.0/docs/screens/sonra-not.png" width="260" alt="Okuyucu"> |
 
 ## GitHub üzerinden APK oluştur
 
