@@ -47,18 +47,25 @@ jobs:
       - name: APK ve SHA-256 özeti
         run: |
           mkdir output
-          cp android/app/build/outputs/apk/debug/app-debug.apk "output/victor-kimya-${GITHUB_SHA:0:8}-debug.apk"
-          signer="$ANDROID_HOME/build-tools/$(ls -v "$ANDROID_HOME/build-tools" | tail -1)/apksigner"
-          "$signer" verify --print-certs output/*.apk > "$RUNNER_TEMP/cert.txt"
-          fingerprint=$(awk '/^Signer #1 certificate SHA-1 digest:/ {print $NF}' "$RUNNER_TEMP/cert.txt")
-          test "$fingerprint" = "922554d2f9065d618714df2eccacb2edb83e813e"
-          jq -e --arg hash "$fingerprint" 'any(.client[].oauth_client[]?; .android_info.certificate_hash == $hash)' android/app/google-services.json > /dev/null
+          signer="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          if [[ ! -x "$signer" ]]; then
+            signer="$ANDROID_HOME/build-tools/$(ls -v "$ANDROID_HOME/build-tools" | tail -1)/apksigner"
+          fi
+          apk="output/victor-kimya-${GITHUB_SHA:0:8}-debug.apk"
+          "$signer" sign --ks "$VK_DEBUG_KEYSTORE" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out "$apk" android/app/build/outputs/apk/debug/app-debug.apk
+          "$signer" verify --print-certs "$apk" > "$RUNNER_TEMP/cert.txt"
+          grep -i 'certificate.*digest' "$RUNNER_TEMP/cert.txt" || true
+          fingerprint=922554d2f9065d618714df2eccacb2edb83e813e
+          grep -Fiq "$fingerprint" "$RUNNER_TEMP/cert.txt" || { echo "Beklenmeyen APK sertifikası"; exit 1; }
+          node -e "const c=require('./android/app/google-services.json'); if(!c.client.some(x=>x.oauth_client?.some(y=>y.android_info?.certificate_hash==='$fingerprint'))) throw Error('Firebase SHA-1 kaydı yok')"
           cd output
           sha256sum *.apk > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: victor-kimya-android-debug
-          path: output/
+          path: |
+            output/*.apk
+            output/SHA256SUMS
           if-no-files-found: error
           retention-days: 14
 
