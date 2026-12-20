@@ -2,7 +2,7 @@
 
 [![Android APK](https://github.com/basaransemih/Victor-Kimya-Android/actions/workflows/release-apk.yml/badge.svg)](https://github.com/basaransemih/Victor-Kimya-Android/actions/workflows/release-apk.yml)
 
-**[Son APK sürümünü indir](https://github.com/basaransemih/Victor-Kimya-Android/releases/latest)** · [Web uygulaması](https://victorkimya.web.app) · [Web deposu](https://github.com/basaransemih/Victor-Kimya) · [APK derlemeleri](https://github.com/basaransemih/Victor-Kimya/actions/workflows/release-apk.yml) · [İş akışı](.github/workflows/release-apk.yml)
+**[Son APK sürümünü indir](https://github.com/basaransemih/Victor-Kimya-Android/releases/latest)** · [Web uygulaması](https://victorkimya.web.app) · [Web deposu](https://github.com/basaransemih/Victor-Kimya) · [APK derlemeleri](https://github.com/basaransemih/Victor-Kimya-Android/actions/workflows/release-apk.yml) · [İş akışı](.github/workflows/release-apk.yml)
 
 Android uygulaması, web arayüzünü Capacitor ile paketler. Google ile giriş ve kamera için yerel Android eklentilerini kullanır.
 
@@ -13,13 +13,19 @@ Android uygulaması, web arayüzünü Capacitor ile paketler. Google ile giriş 
 | Derleme ortamı | JDK 17, Gradle Wrapper, Node.js 22 |
 | Çıktı | Test amaçlı debug APK |
 
+## 1.2 sürümünde
+
+- Notlar bölümünde PDF ve kimya tabloları için ayrı filtreler bulunur. Çok sayfalı PDF’leri sayfa düğmeleriyle gezebilir, dokunarak büyütebilirsiniz.
+- Sohbette bir mesaja yanıt verebilir, yüklü mesajlarda arama yapabilir ve eski mesajları yükleyebilirsiniz.
+- Yönetim panelinden tablo hazırlayabilir, kanal oluşturabilir ve içerikleri yönetebilirsiniz.
+
 ## Telefonda yükle
 
 [Releases](https://github.com/basaransemih/Victor-Kimya-Android/releases/latest) sayfasında **Assets** altındaki `.apk` dosyasına dokun. Kaynak kod arşivleri Android'e kurulamaz. Daha önce başka bir imzayla kurulmuş bir test sürümü varsa üzerine güncelleme başarısız olabilir.
 
 | Not kütüphanesi | Tam ekran okuyucu |
 |---|---|
-| <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.1.0/docs/screens/sonra-liste.png" width="260" alt="Notlar"> | <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.1.0/docs/screens/sonra-not.png" width="260" alt="Okuyucu"> |
+| <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.2.0/docs/screens/sonra-liste.png" width="260" alt="Notlar"> | <img src="https://raw.githubusercontent.com/basaransemih/Victor-Kimya/v1.2.0/docs/screens/sonra-not.png" width="260" alt="Okuyucu"> |
 
 ## GitHub üzerinden APK oluştur
 
