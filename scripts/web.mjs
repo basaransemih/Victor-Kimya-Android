@@ -1,0 +1,20 @@
+import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, mkdtempSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import AdmZip from 'adm-zip';
+
+const { version, sha256 } = JSON.parse(readFileSync('web-release.json', 'utf8'));
+if (!/^v\d+\.\d+\.\d+$/.test(version) || !/^[\da-f]{64}$/.test(sha256)) throw Error('Geçersiz web sürümü');
+const url = 'https://github.com/basaransemih/Victor-Kimya/releases/download/' + version + '/victor-kimya-web.zip';
+const response = await fetch(url, { signal: AbortSignal.timeout(90000) });
+if (!response.ok) throw Error('Web paketi alınamadı. HTTP ' + response.status);
+const data = Buffer.from(await response.arrayBuffer());
+if (createHash('sha256').update(data).digest('hex') !== sha256) throw Error('Web paketinin özeti eşleşmedi');
+const zip = new AdmZip(data);
+if (!zip.getEntry('index.html')) throw Error('index.html eksik');
+mkdirSync('.web-cache', {recursive:true});
+const staging = mkdtempSync('.web-cache/web-');
+zip.extractAllTo(staging, false);
+if (existsSync('dist')) renameSync('dist', staging+'-previous');
+renameSync(staging,'dist');
+writeFileSync('.web-cache/version',version);
+console.log('Web paketi doğrulandı ve açıldı',version);
